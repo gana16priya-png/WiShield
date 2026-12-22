@@ -1,0 +1,14 @@
+menu "WiShield bench link"
+    config WS_CHANNEL
+        int "2.4 GHz primary channel"
+        range 1 11
+        default 6
+    config WS_RATE
+        int "Requested packets per second"
+        range 1 150
+        default 50
+    config WS_LINK
+        int "Local bench link number"
+        range 1 255
+        default 1
+endmenu

@@ -1,0 +1,325 @@
+[
+  {
+    "role": "transmitter",
+    "sdk": "v5.5.7-dirty",
+    "version": "phase3c",
+    "link": {
+      "CHANNEL": 6,
+      "RATE": 50,
+      "LINK": 1
+    },
+    "static_sizes": {
+      "version": "1.2",
+      "total_size": 730773,
+      "layout": [
+        {
+          "name": "Flash Code",
+          "total": 0,
+          "used": 521618,
+          "free": 0,
+          "parts": {
+            ".text": {
+              "size": 521618
+            }
+          }
+        },
+        {
+          "name": "DIRAM",
+          "total": 341760,
+          "used": 108639,
+          "free": 233121,
+          "parts": {
+            ".text": {
+              "size": 72911
+            },
+            ".data": {
+              "size": 19744
+            },
+            ".bss": {
+              "size": 15984
+            }
+          }
+        },
+        {
+          "name": "Flash Data",
+          "total": 0,
+          "used": 100084,
+          "free": 0,
+          "parts": {
+            ".rodata": {
+              "size": 99828
+            },
+            ".appdesc": {
+              "size": 256
+            }
+          }
+        },
+        {
+          "name": "IRAM",
+          "total": 16384,
+          "used": 16384,
+          "free": 0,
+          "parts": {
+            ".text": {
+              "size": 15356
+            },
+            ".vectors": {
+              "size": 1028
+            }
+          }
+        },
+        {
+          "name": "RTC SLOW",
+          "total": 8192,
+          "used": 32,
+          "free": 8160,
+          "parts": {
+            ".force_slow": {
+              "size": 32
+            }
+          }
+        },
+        {
+          "name": "RTC FAST",
+          "total": 8192,
+          "used": 24,
+          "free": 8168,
+          "parts": {
+            ".rtc_reserved": {
+              "size": 24
+            }
+          }
+        }
+      ]
+    },
+    "contributing_archives": [
+      "libapp_update.a",
+      "libbootloader_support.a",
+      "libc.a",
+      "libcore.a",
+      "libcxx.a",
+      "libefuse.a",
+      "libesp_app_format.a",
+      "libesp_coex.a",
+      "libesp_common.a",
+      "libesp_driver_gpio.a",
+      "libesp_driver_uart.a",
+      "libesp_event.a",
+      "libesp_hw_support.a",
+      "libesp_mm.a",
+      "libesp_netif.a",
+      "libesp_partition.a",
+      "libesp_phy.a",
+      "libesp_ringbuf.a",
+      "libesp_rom.a",
+      "libesp_security.a",
+      "libesp_system.a",
+      "libesp_timer.a",
+      "libesp_vfs_console.a",
+      "libesp_wifi.a",
+      "libespnow.a",
+      "libfreertos.a",
+      "libhal.a",
+      "libheap.a",
+      "liblog.a",
+      "liblwip.a",
+      "libmain.a",
+      "libmbedcrypto.a",
+      "libnet80211.a",
+      "libnewlib.a",
+      "libnvs_flash.a",
+      "libphy.a",
+      "libpp.a",
+      "libpthread.a",
+      "libsoc.a",
+      "libspi_flash.a",
+      "libstdc++.a",
+      "libvfs.a",
+      "libwpa_supplicant.a",
+      "libws_radio.a",
+      "libxt_hal.a",
+      "libxtensa.a"
+    ],
+    "files": {
+      "bootloader/bootloader.bin": {
+        "offset": "0x0",
+        "bytes": 20592,
+        "sha256": "68c90949d44552c5ce134b0ac4d52fb93e273a1528f577eaa90051459fff5ea7"
+      },
+      "wishield_transmitter.bin": {
+        "offset": "0x10000",
+        "bytes": 730896,
+        "sha256": "710c78e412effc1b03497e6e04ed4a41ca5f7d37c17671c2c6ad892ce77b66b2"
+      },
+      "partition_table/partition-table.bin": {
+        "offset": "0x8000",
+        "bytes": 3072,
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+      }
+    },
+    "factory_bytes": 1048576,
+    "free_bytes": 317680
+  },
+  {
+    "role": "receiver",
+    "sdk": "v5.5.7-dirty",
+    "version": "phase3c",
+    "link": {
+      "CHANNEL": 6,
+      "RATE": 50,
+      "LINK": 1
+    },
+    "static_sizes": {
+      "version": "1.2",
+      "total_size": 725133,
+      "layout": [
+        {
+          "name": "Flash Code",
+          "total": 0,
+          "used": 517606,
+          "free": 0,
+          "parts": {
+            ".text": {
+              "size": 517606
+            }
+          }
+        },
+        {
+          "name": "DIRAM",
+          "total": 341760,
+          "used": 108347,
+          "free": 233413,
+          "parts": {
+            ".text": {
+              "size": 72611
+            },
+            ".data": {
+              "size": 19744
+            },
+            ".bss": {
+              "size": 15992
+            }
+          }
+        },
+        {
+          "name": "Flash Data",
+          "total": 0,
+          "used": 98756,
+          "free": 0,
+          "parts": {
+            ".rodata": {
+              "size": 98500
+            },
+            ".appdesc": {
+              "size": 256
+            }
+          }
+        },
+        {
+          "name": "IRAM",
+          "total": 16384,
+          "used": 16384,
+          "free": 0,
+          "parts": {
+            ".text": {
+              "size": 15356
+            },
+            ".vectors": {
+              "size": 1028
+            }
+          }
+        },
+        {
+          "name": "RTC SLOW",
+          "total": 8192,
+          "used": 32,
+          "free": 8160,
+          "parts": {
+            ".force_slow": {
+              "size": 32
+            }
+          }
+        },
+        {
+          "name": "RTC FAST",
+          "total": 8192,
+          "used": 24,
+          "free": 8168,
+          "parts": {
+            ".rtc_reserved": {
+              "size": 24
+            }
+          }
+        }
+      ]
+    },
+    "contributing_archives": [
+      "libapp_update.a",
+      "libbootloader_support.a",
+      "libc.a",
+      "libcore.a",
+      "libcxx.a",
+      "libefuse.a",
+      "libesp_app_format.a",
+      "libesp_coex.a",
+      "libesp_common.a",
+      "libesp_driver_gpio.a",
+      "libesp_driver_uart.a",
+      "libesp_event.a",
+      "libesp_hw_support.a",
+      "libesp_mm.a",
+      "libesp_netif.a",
+      "libesp_partition.a",
+      "libesp_phy.a",
+      "libesp_ringbuf.a",
+      "libesp_rom.a",
+      "libesp_security.a",
+      "libesp_system.a",
+      "libesp_timer.a",
+      "libesp_vfs_console.a",
+      "libesp_wifi.a",
+      "libespnow.a",
+      "libfreertos.a",
+      "libhal.a",
+      "libheap.a",
+      "liblog.a",
+      "liblwip.a",
+      "libmain.a",
+      "libmbedcrypto.a",
+      "libnet80211.a",
+      "libnewlib.a",
+      "libnvs_flash.a",
+      "libphy.a",
+      "libpp.a",
+      "libpthread.a",
+      "libsoc.a",
+      "libspi_flash.a",
+      "libstdc++.a",
+      "libvfs.a",
+      "libwpa_supplicant.a",
+      "libws_radio.a",
+      "libws_wire.a",
+      "libxt_hal.a",
+      "libxtensa.a"
+    ],
+    "files": {
+      "bootloader/bootloader.bin": {
+        "offset": "0x0",
+        "bytes": 20592,
+        "sha256": "a49efe08e16c6c2f23a2826278f9e0034da09230c59c2fcbc07dc3ae1369ec36"
+      },
+      "wishield_receiver.bin": {
+        "offset": "0x10000",
+        "bytes": 725248,
+        "sha256": "b66222807e4626ef746d603a1f43b9d7c7c63da3f865b697818c18def27c0bd9"
+      },
+      "partition_table/partition-table.bin": {
+        "offset": "0x8000",
+        "bytes": 3072,
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+      }
+    },
+    "factory_bytes": 1048576,
+    "free_bytes": 323328
+  }
+]

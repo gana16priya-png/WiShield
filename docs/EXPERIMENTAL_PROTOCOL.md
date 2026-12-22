@@ -1,0 +1,9 @@
+# Controlled experiments
+
+Pre-register [protocol](../experiments/phase10a/protocol.json) and [placements](../experiments/phase10a/placements.json) before measurement. These editable designs guide operator choices. Pass durations and aliases explicitly to the recorder. No automatic experiment runner. Start dry with zero participants. Later proposals use five independent room groups with two different consenting adults each, three repetitions per condition. This convenience design requires ethics, feasibility and power review.
+
+Define origin at marked dry floor corner, +x along the longer wall, +y into the room, z above floor. Yaw is counterclockwise from +x viewed from above using a marked board axis. Hold boards upright and record pitch and roll. Measure actual antenna centers, dimensions, separation, wall material, obstructions, door angle, people nearby, water state, other RF use, power, humidity, temperature, changes and observer location. Record deviations in [log](../experiments/phase10a/templates.json). Never move boards into wet zones to reproduce coordinates.
+
+Compare P01 with P02 for distance, P03 for height and P04 for rotation. Compare P05/P06 for a stable furniture occlusion. P07 probes a larger space. P08 uses a dry corridor beside a bathroom, with door open and closed in separate trials. Test size effects across additional matched layouts before attribution. Hypotheses include degradation from occlusion and sensitivity to orientation. Randomize safe condition order within blocks using seed 17, repeat a starting condition at the end, collect a new quiet profile after layout changes and freeze the holdout before analysis.
+
+See [tasks](DATASET_COLLECTION_PROTOCOL.md), [safety](HUMAN_PARTICIPANT_SAFETY.md), [analysis](RESEARCH_EVALUATION_PLAN.md) and [integration](VALIDATION_CHECKLIST.md).

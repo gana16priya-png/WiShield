@@ -1,0 +1,11 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      WISHIELD_ADMIN_PASSWORD: ${WISHIELD_ADMIN_PASSWORD:?Set a private bootstrap password}
+    volumes:
+      - dashboard-data:/data
+volumes:
+  dashboard-data:

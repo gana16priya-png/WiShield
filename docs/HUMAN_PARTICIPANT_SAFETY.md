@@ -1,0 +1,7 @@
+# Participation gate
+
+Phase 10A authorizes no human sessions. Commissioning starts with an unoccupied dry bench only. Before recruitment obtain institutional determination, required ethics approval, qualified supervision, venue approval, risk review and an emergency plan independent of WiShield. Apply local rules. [OHRP investigator guidance](https://www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/investigator-responsibilities/index.html) is a US reference only.
+
+Explain experimental status, risks, incidental sensing through walls, retention, access, withdrawal, use in models and limits on later withdrawal. Document informed voluntary consent before sensing, including affected bystanders or exclude them. Separate keys and consent records from encrypted pseudonymous local data. Agree retention dates, deletion approvals, incident reporting and withdrawal workflow before collection. No raw cloud sync or public recordings. No external recipients.
+
+No human falls, sudden collapse, impacts, slipping, floor drops, wet-room activity or coercion. Use an inanimate padded fixture. Keep staff, participants, equipment and leads dry outside wet areas. Keep exits clear. Stop immediately on discomfort, fatigue, instability, unapproved entry, water intrusion, electrical fault or consent withdrawal. Follow the site's independent response procedure, secure records and require review before resuming. Never rely on prototype alerts.

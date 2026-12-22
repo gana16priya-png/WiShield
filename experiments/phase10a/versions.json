@@ -1,0 +1,67 @@
+{
+  "conversion": {
+    "ai-edge-litert": "2.5.0",
+    "backports.strenum": "1.2.8",
+    "colorama": "0.4.6",
+    "flatbuffers": "26.12.11",
+    "ml_dtypes": "0.7.0",
+    "numpy": "2.4.6",
+    "protobuf": "7.37.1",
+    "tflite": "2.18.0",
+    "tqdm": "4.70.2",
+    "typing_extensions": "4.16.0"
+  },
+  "date": "2026-12-21",
+  "dependencies": {
+    "SQLAlchemy": "2.1.10",
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "certifi": "2026.11.20",
+    "click": "8.5.1",
+    "fastapi": "0.168.3",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.29.0",
+    "idna": "3.22",
+    "opentelemetry-api": "1.46.2",
+    "pip": "22.3",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "setuptools": "65.5.0",
+    "starlette": "1.11.2",
+    "typing-inspection": "0.4.5",
+    "typing_extensions": "4.16.0",
+    "uvicorn": "0.58.0",
+    "websockets": "17.4"
+  },
+  "edge_model": 901,
+  "esptool": "4.14.0",
+  "node": "26.3.0",
+  "npm": "11.16.0",
+  "python": "3.11.0",
+  "sdk": "v5.5.7-dirty",
+  "sha256": {
+    "docs/phase9-manifest.json": "c132a3501daeb1d3af354861263ab11285fd88f1157d323eb56b85ece48318fc",
+    "firmware/receiver/main/model.h": "a444f1d1628ff562e58afef0d4e21c41dfb1733f5fbffffc0df36aef8e0b0c9b",
+    "frontend/package-lock.json": "9dde40d8210547a0743e48c06f51b2501cb5c3edfcf61e0b7dd9258f65bd5ab4",
+    "wishield/edge/requirements.txt": "2c3f6ae4391f762207a71f6e3b8b6de5a76cbf045a49767e8c342b8a5dfedcde",
+    "wishield/research/__init__.py": "a991289c90f59df6ff448c579f7aeaed63118046ce49ebfc0ea2af228bfb2e4f",
+    "wishield/research/collect.py": "e2ce1556e2c11b0b36ea71b1f3d9a391805ded9acf0f29d7980f6f1bfc1cdf62",
+    "wishield/research/evaluate.py": "5d6d6b5984eaf6484857b41eea5de480a0abcaf6217b728a532242aa0b73a9b5",
+    "wishield/research/smoke.py": "a8db26cdf8cf49ff81cf840a169558db0ff7400be024010deb8319aa7dc3521e",
+    "wishield/research/train.py": "06a4a7bb180881e2e4dc6617e7e582e09ddb149a212f0b63c5f2cd798bce2002"
+  },
+  "synthetic_smoke": {
+    "artifacts": {
+      "candidate.tflite": "e544f67ffb3ac3c032fda58e1a013c9129e5a6070475f8ceefc02990ac7a4536",
+      "cnn.json": "616769642d526f8b1c27882fd0fd2fe0c8f3cd5a473d4241563dee8da5f5e6a9",
+      "forest.json": "b1bfd31fa95c36d1660a09f944abe368b33ad5d11392a0b28df86d6522f09535"
+    },
+    "dataset_sha256": "b881d510a8943c564d213f8f5eb9287b3c17c92d8b5d6410995f986432c9184a",
+    "epochs": 2,
+    "seed": 17,
+    "source": "simulated",
+    "version": "v1"
+  }
+}

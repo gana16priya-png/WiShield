@@ -1,0 +1,18 @@
+{
+  "dataset": [],
+  "models": [],
+  "firmware": [],
+  "dependencies": [],
+  "log": [],
+  "results": [],
+  "failures": [],
+  "columns": {
+    "dataset": "session participant room kind condition placement device boot start_utc sha256 source consent_code split exclusion",
+    "models": "version source sha256 preprocessing seed dataset_sha256 code_hash",
+    "firmware": "role board_revision sdk toolchain sdkconfig_sha256 image_sha256 partition_sha256",
+    "dependencies": "environment version lock_sha256",
+    "log": "utc session observer trial task start_us onset_us end_us placement dimensions tx_xyz rx_xyz angles obstruction gain water door occupancy temperature humidity instrument incident deviation",
+    "results": "source arm version room sessions participants hours tp fp tn fn accuracy precision recall f1 sensitivity specificity fpr fnr unmatched_per_hour ci95 delay_ms gap_fraction rx_drops edge_us free_heap_bytes stack_margin_bytes voltage_V current_A power_W energy_Wh uncertainty",
+    "failures": "session segment arm cause evidence action reviewer disposition"
+  }
+}

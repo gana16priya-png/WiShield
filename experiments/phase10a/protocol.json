@@ -1,0 +1,45 @@
+{
+  "version": "10A.1",
+  "status": "proposal",
+  "commissioning_participants": 0,
+  "proposed_later_participants": 10,
+  "rooms": 5,
+  "seed": 17,
+  "repetitions": 3,
+  "seconds": 30,
+  "overrides_s": {
+    "empty_room": 60,
+    "inactivity": 180,
+    "running_water": 60
+  },
+  "minimum_post_marker_s": 10,
+  "tasks": [
+    "empty_room",
+    "standing",
+    "walking",
+    "sitting",
+    "standing_up",
+    "lying_down",
+    "bending",
+    "picking_up",
+    "rapid_sitting",
+    "inactivity",
+    "surrogate",
+    "running_water",
+    "door",
+    "walking_water",
+    "surrogate_water",
+    "unknown"
+  ],
+  "channel": 6,
+  "rate_hz": 50,
+  "link": 1,
+  "host_arms": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "edge": 901,
+  "alerts": "mock"
+}
