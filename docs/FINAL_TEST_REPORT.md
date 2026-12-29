@@ -1,4 +1,13 @@
-# Software verification · 2026-12-21
+# WiShield release verification
+
+## v0.1.1 local checks | 2026-12-29
+
+- A separate public HTTPS clone of fc56a50 used the documented Windows setup with a fresh Python environment, an empty npm cache and pip caching disabled. The 19 Python and 42 npm dependencies installed from public registries. TypeScript, production build, login, simulated activity, mock LTE, acknowledgement and resolution passed. Discovery ran 117 tests in 70.328 s with 113 passes, four documented fixture skips and no failures.
+- The development installation ran 117 tests in 89.363 s. All passed including the four optional checks. Python and frontend dependency consistency, TypeScript and Vite passed. The extended Edge walkthrough verified admin docs access, 256 samples, classification output, a higher profile version after recalibration, water scenario selection, confirmed potential fall, secondary escalation, SMS mock receipt and resolution. Screenshots now go to ignored storage.
+- The public PyPI queries returned no active advisory IDs for 28 pinned versions. npm audit reported zero findings. These checks are time-specific and exclude hardware and system dependencies.
+- [GitHub Actions](https://github.com/gana16priya-png/WiShield/actions/workflows/ci.yml) runs the Windows demo suite with Python 3.11 and Node 24. Only the four named missing fixture checks below can skip. An unexpected skip, failed test or empty suite fails the runner. The separate Linux job checks the staged inventory, dataset, links and Python and npm advisories. No deployment or physical tests are included.
+
+## v0.1.0 verification · 2026-12-21
 
 | Check | Outcome |
 |---|---|

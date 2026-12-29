@@ -6,6 +6,8 @@ Read the [publication clearance assessment](docs/PUBLICATION_CLEARANCE.md), [ver
 
 ### Dashboard artwork and screenshots
 
+The animated README preview combines six actual simulation screenshots from the browser test. It uses the same Lucide and Feather artwork and carries the same notice requirements as the still images. No font or image-encoding library is bundled.
+
 The frontend imports lucide-react 1.94.0. Icons visible in the dashboard and the four PNG captures in docs include Lucide Icons and Contributors (copyright 2026, ISC) and Feather-derived artwork by Cole Bemis (copyright 2013-present, MIT). Examples from the Feather list include radio, moon, sun and chevron-right. Retain [both notices, the icon list and full terms](docs/DEPENDENCY_LICENSES.md#lucide-react-1940--license) with any separate distribution of these materials. See the [upstream license](https://lucide.dev/license). The application references system fonts. No font files are supplied.
 
 ### Toolchain scope

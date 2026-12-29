@@ -1,0 +1,61 @@
+name: WiShield CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows tests, build and Edge
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Windows setup, pip check, npm ci, TypeScript and production build
+        run: powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\setup.ps1
+      - name: Verify installed frontend dependencies
+        run: npm.cmd --prefix frontend ls --depth=0
+      - name: Python tests with explicit optional fixture report
+        run: .\.venv\Scripts\python.exe -B -m tools.ci_tests
+      - name: Local dashboard and simulated response in Edge
+        run: npm.cmd --prefix frontend test
+      - name: Verify tests left tracked files unchanged
+        run: git diff --exit-code
+
+  security:
+    name: Dependency advisories and publication checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Check tracked artifacts, secrets, dataset and documentation
+        run: python -B -m tools.release_checks
+      - name: Check pinned Python packages against PyPI
+        run: python -B -m tools.advisories
+      - name: Audit complete npm lock
+        if: ${{ !cancelled() }}
+        run: npm --prefix frontend audit --audit-level=moderate --ignore-scripts

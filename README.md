@@ -2,9 +2,22 @@
 
 **Camera-free Wi-Fi sensing research, from synthetic radio signals to a local response dashboard.**
 
-[v0.1.0](https://github.com/gana16priya-png/WiShield/releases/tag/v0.1.0) · Software prototype · Simulated CSI · Physical validation postponed
+[![CI](https://github.com/gana16priya-png/WiShield/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gana16priya-png/WiShield/actions/workflows/ci.yml)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-12695f)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/gana16priya-png/WiShield)](https://github.com/gana16priya-png/WiShield/releases/latest)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-32658c)](backend/requirements.txt)
+[![React 19](https://img.shields.io/badge/React-19-14718a)](frontend/package.json)
+[![ESP32-S3 firmware source](https://img.shields.io/badge/ESP32--S3-firmware_source-76404a)](docs/HARDWARE_ROADMAP.md)
 
-Detecting a possible fall without cameras or wearables raises two questions. Can changes in a wireless channel distinguish a fall-like disturbance from everyday movement? Can a monitoring system expose uncertainty and delivery failures? WiShield provides a local simulator for investigating both questions.
+WiShield turns generated Wi-Fi channel state information (CSI) into activity predictions, then tracks how a possible fall moves through confirmation, escalation and caregiver acknowledgement. Explore the signal, the model decision and the delivery audit in one local application.
+
+**[75-second demo](docs/DEMO_MODE_GUIDE.md) · [Quick start](#start-on-windows) · [Evaluation and failure case](#what-the-software-tests-show)**
+
+| Working software | Simulated inputs and actions | Awaiting hardware |
+|---|---|---|
+| Signal processing, CNN inference, FastAPI, SQLite, React and WebSockets | CSI, room conditions, device outages, alerts and LTE receipts | Physical CSI, on-board timing and real-world reliability |
+
+[![Animated preview of simulated signals, scenario controls, escalation and model results](docs/wishield-demo.gif)](docs/DEMO_MODE_GUIDE.md)
 
 ![WiShield desktop dashboard showing four simulated rooms and raw and filtered CSI](docs/dashboard-desktop.png)
 
@@ -12,7 +25,7 @@ Dashboard screenshots include [Lucide and Feather icons under ISC and MIT](THIRD
 
 ## Start on Windows
 
-Use Python 3.11 with venv and pip, Node.js with npm and a current browser. The reviewed environment used Node 26.3.0 and npm 11.16.0. No ESP32, external service credentials, pretrained downloads or ESP-IDF installation are required for the demo. Initial dependency installation needs registry access or prepopulated caches.
+Use Python 3.11 with venv and pip, Node.js 24 or 26 with npm and a current browser. The reviewed local environment used Node 26.3.0 and npm 11.16.0. No ESP32, external service credentials, pretrained downloads or ESP-IDF installation are required for the demo. Initial dependency installation needs registry access or prepopulated caches.
 
 From the directory containing this README, review the scripts, then run in PowerShell.
 
@@ -35,7 +48,7 @@ Choose a unique 12–128 character password on first launch. Open [the dashboard
 
 [Full walkthrough](docs/DEMO_MODE_GUIDE.md) · [Dashboard guide](docs/DASHBOARD_USER_GUIDE.md) · [Mobile alert screenshot](docs/dashboard-mobile.png)
 
-![Interactive scenario controls](docs/demo-controls.png)
+See [scenario controls](docs/demo-controls.png) and the [static replay proposal](docs/STATIC_DEMO_PLAN.md). No public demo is deployed.
 
 ## Architecture
 
@@ -92,6 +105,8 @@ The recorded host comparison used **96 correlated synthetic windows**, including
 | `docs/` | Methods, safety, development history, screenshots and evidence |
 
 ## Verify
+
+[CI](https://github.com/gana16priya-png/WiShield/actions/workflows/ci.yml) runs on pushes and pull requests. See [contributing](CONTRIBUTIONS.md) and [private security reporting](SECURITY.md).
 
 Stop the application before browser testing. The browser suite uses installed Microsoft Edge and a fresh local test store on port 8000.
 

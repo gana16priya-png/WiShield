@@ -1,5 +1,7 @@
 # Local release security review
 
+For confidential reports see [SECURITY.md](../SECURITY.md). The v0.1.1 workflow uses read-only contents permission without saved checkout credentials. No repository secrets or deploy jobs are configured in the workflow. The following initial audit predates publication.
+
 Scope covers source review, lockfiles, local checks and application tests. No production penetration assessment or certification.
 
 - Serve a single worker on 127.0.0.1. Trusted hosts and explicit browser origins constrain requests and WebSockets. HTTP and WS are plaintext. Strict HttpOnly cookies expire after 900 seconds. Secure cookies, TLS/WSS, stronger identity controls and network review are prerequisites for remote use.
