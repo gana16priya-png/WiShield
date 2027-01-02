@@ -25,4 +25,4 @@ with open(".venv/mock-example.jsonl", encoding="utf8") as stream:
         print(segment, record.packet.source, record.packet.sequence)
 ```
 
-Replay rechecks CRC, source consistency, sequence and device timestamp. Separate segments before analysis. The mock uses artificial data including a constant placeholder RSSI. For measured packet delivery, add separately verified transmitter-side counters and on-air correlation in a later bench study.
+Replay rechecks CRC, source consistency, sequence and device timestamp, and requires non-negative integer sequence, timestamp and segment fields. Malformed headers or frame rows raise a `ValueError` with the one-based JSONL line number; replay stops rather than silently discarding an invalid frame. Separate segments before analysis. The mock uses artificial data including a constant placeholder RSSI. For measured packet delivery, add separately verified transmitter-side counters and on-air correlation in a later bench study.

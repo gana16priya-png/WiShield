@@ -110,6 +110,36 @@ class WireTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(replay_session(rows))
 
+    def test_session_invalid_header_reports_line(self):
+        for bad in ("", "null", "[]", "{}", "{"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, r"line 1:"):
+                list(replay_session([bad]))
+        with self.assertRaisesRegex(ValueError, r"line 1:"):
+            list(replay_session([]))
+
+    def test_session_invalid_frame_reports_line(self):
+        file = StringIO()
+        list(source([self.a], session=Session(file, True)))
+        header, frame = file.getvalue().splitlines()
+        row = json.loads(frame)
+        for field in ("kind", "source", "sequence", "device_us", "segment", "wire"):
+            missing = {key: value for key, value in row.items() if key != field}
+            with self.subTest(missing=field), self.assertRaisesRegex(ValueError, r"line 3:"):
+                list(replay_session([header, '{"kind":"event"}', json.dumps(missing)]))
+        for field, value in (
+            ("kind", "unknown"), ("source", "hardware"),
+            ("sequence", False), ("device_us", False), ("segment", True),
+            ("sequence", 0.0), ("device_us", "0"), ("segment", -1),
+            ("segment", "0"), ("wire", None), ("wire", "é"),
+            ("wire", row["wire"].replace("WS1", "WS2")),
+            ("sequence", 99), ("device_us", 99),
+        ):
+            with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, r"line 2:"):
+                list(replay_session([header, json.dumps({**row, field: value})]))
+        for bad in ("", "null", "[]", "{"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, r"line 2:"):
+                list(replay_session([header, bad]))
+
     def test_recording_failure_is_not_a_disconnect(self):
         file = StringIO()
         session = Session(file, True)
