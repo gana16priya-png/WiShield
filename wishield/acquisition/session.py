@@ -31,19 +31,38 @@ class Session:
                    sequence=p.sequence, wire=record.wire.decode("ascii"))
 
 
+def _session_object(line: str, number: int) -> dict:
+    try:
+        row = json.loads(line)
+    except (TypeError, ValueError) as error:
+        raise ValueError(f"line {number}: invalid session JSON") from error
+    if not isinstance(row, dict):
+        raise ValueError(f"line {number}: expected a session object")
+    return row
+
+
 def replay_session(lines: Iterable[str]) -> Iterator[tuple[int, Record]]:
     stream = iter(lines)
-    header = json.loads(next(stream, "null"))
-    if (not isinstance(header, dict) or header.get("schema") != "wishield.session.v1"
+    header = _session_object(next(stream, "null"), 1)
+    if (header.get("schema") != "wishield.session.v1"
             or header.get("kind") != "session" or header.get("source") not in ("simulated", "hardware")):
-        raise ValueError("invalid session")
-    for line in stream:
-        row = json.loads(line)
-        if row["kind"] == "event":
+        raise ValueError("line 1: invalid session")
+    for number, line in enumerate(stream, 2):
+        row = _session_object(line, number)
+        if row.get("kind") == "event":
             continue
-        if row["kind"] != "frame" or row["source"] != header["source"]:
-            raise ValueError("invalid frame provenance")
-        record = parse(row["wire"].encode("ascii"), simulated=row["source"] == "simulated")
+        if row.get("kind") != "frame" or row.get("source") != header["source"]:
+            raise ValueError(f"line {number}: invalid frame provenance")
+        if any(type(row.get(field)) is not int or row[field] < 0
+               for field in ("sequence", "device_us", "segment")):
+            raise ValueError(f"line {number}: invalid frame metadata")
+        wire = row.get("wire")
+        if not isinstance(wire, str) or not wire.isascii():
+            raise ValueError(f"line {number}: invalid wire text")
+        try:
+            record = parse(wire.encode("ascii"), simulated=row["source"] == "simulated")
+        except ValueError as error:
+            raise ValueError(f"line {number}: invalid wire frame") from error
         if (record.packet.sequence, record.packet.timestamp_us) != (row["sequence"], row["device_us"]):
-            raise ValueError("inconsistent session metadata")
+            raise ValueError(f"line {number}: inconsistent session metadata")
         yield row["segment"], record
